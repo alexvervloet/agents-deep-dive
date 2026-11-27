@@ -227,9 +227,22 @@ single LLM call?
 <details><summary>▸ Answer</summary>
 
 Because an agent makes its own multi-step decisions (which tools, in what order,
-with what arguments. When it goes wrong, the *why* is in that sequence. Without a
+with what arguments). When it goes wrong, the *why* is in that sequence. Without a
 trace you're debugging a black box; with one you can see (and later eval) exactly
 what it did.
+</details>
+
+**Recall.** You run an agent 8 times on the same task and it succeeds 7 times.
+Your teammate reports the task as "solved" because at least one run passed. Why is
+that the wrong number for an agent that serves each customer once?
+
+<details><summary>▸ Answer</summary>
+
+"At least one of k runs passed" is pass@k. It answers "can the agent do this?"
+A customer gets one run, so the question is "will it work every time?", which is
+pass^k: the chance that all k independent runs succeed. From 7 passes in 8 runs,
+the estimate for pass^4 is C(7,4)/C(8,4) = 35/70 = 50%, while pass@4 is 100%. The
+evals dive's example 16 covers the estimator and when each metric fits.
 </details>
 
 ---

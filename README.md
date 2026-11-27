@@ -495,7 +495,10 @@ more capability and more rigor.
   Section 7A's single-process boundary.
 - **Evaluating agents.** Scoring trajectories (right tools, right order, no wasted steps)
   rather than only final answers, which is exactly what the
-  [evals repo](https://github.com/alexvervloet/evals-deep-dive) is for.
+  [evals repo](https://github.com/alexvervloet/evals-deep-dive) is for. Run each task
+  several times and report **pass^k**, the share of tasks where all k runs succeed,
+  next to pass@k, where any one run is enough. An agent that acts once per user needs
+  the first. The evals dive's example 16 shows the two picking different winners.
 - **SDK tool-runners.** Now that you've written the loop by hand, the official SDKs'
   tool-runner helpers will read as conveniences instead of magic.
 
